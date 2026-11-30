@@ -7,6 +7,8 @@
 DOLBY_PATH := device/xiaomi/sm8550-common-dolby
 
 PRODUCT_SOONG_NAMESPACES += \
+    $(DOLBY_PATH)/media \
+    packages/apps/DolbyAtmos \
     vendor/xiaomi/sm8550-common-dolby
 
 # System Properties
