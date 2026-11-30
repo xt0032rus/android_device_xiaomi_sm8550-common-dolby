@@ -42,13 +42,31 @@ GRAPHICBUFFER_ALLOC_DECODER = (b'\x00\x20\x80\x52\x74\x54\x00\x94',
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/c2.dolby.client.so' : blob_fixup()
-        .add_needed('dolbycodec_shim.so'),
+        .add_needed('libcodec2_hidl_shim.so'),
     'vendor/lib64/c2.dolby.hevc.enc.so' : blob_fixup()
-        .binary_regex_replace(*GRAPHICBUFFER_ALLOC_ENCODER),
+        .binary_regex_replace(*GRAPHICBUFFER_ALLOC_ENCODER)
+        .add_needed('libstagefright_foundation-v33.so'),
     'vendor/lib64/c2.dolby.hevc.dec.so' : blob_fixup()
-        .binary_regex_replace(*GRAPHICBUFFER_ALLOC_DECODER),
+        .binary_regex_replace(*GRAPHICBUFFER_ALLOC_DECODER)
+        .add_needed('libstagefright_foundation-v33.so'),
     'vendor/lib64/c2.dolby.hevc.sec.dec.so' : blob_fixup()
-        .binary_regex_replace(*GRAPHICBUFFER_ALLOC_DECODER),
+        .binary_regex_replace(*GRAPHICBUFFER_ALLOC_DECODER)
+        .add_needed('libstagefright_foundation-v33.so'),
+    (
+        'vendor/lib64/libDecoderProcessor.so',
+        'vendor/lib64/libdlbdsservice.so',
+        'vendor/lib64/libdlbpreg.so',
+        'vendor/lib64/libswspatializer_ext.so',
+        'vendor/lib64/soundfx/libdlbvol.so',
+        'vendor/lib64/soundfx/libhwdap.so',
+        'vendor/lib64/soundfx/libswspatializer.so',
+    ): blob_fixup()
+        .add_needed('libstagefright_foundation-v33.so'),
+    (
+        'vendor/etc/media_codecs_kalama_vendor.xml',
+        'vendor/etc/media_codecs_kalama_vendor_without_dvenc.xml',
+    ): blob_fixup()
+        .regex_replace(r'(?m)^.*<Include href="media_codecs_(google_audio|google_c2|google_telephony|mi_c2_audio|vendor_audio)\.xml".*\n', ''),
     (
         'vendor/bin/hw/dolbycodec2',
         'vendor/bin/hw/vendor.dolby.media.c2@1.0-service',

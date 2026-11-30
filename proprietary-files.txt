@@ -1,15 +1,13 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Redmi K60 Pro (OS3.0.4.0.VMKCNXM).
+## are from Xiaomi 13 (OS3.0.310.0.WMCCNXM).
 
 # Audio
 vendor/lib64/libspatializerparamstorage.so
 
 # Audio FX modules
-vendor/lib64/soundfx/libasphere.so
 vendor/lib64/soundfx/libdlbvol.so
 vendor/lib64/soundfx/libhwdap.so
 vendor/lib64/soundfx/libmisoundfx.so
-vendor/lib64/soundfx/libquasar.so
 vendor/lib64/soundfx/libshoebox.so
 vendor/lib64/soundfx/libspatializer.so
 vendor/lib64/soundfx/libswgamedap.so
@@ -49,3 +47,4 @@ vendor/lib64/vendor.dolby.hardware.dms@2.0.so
 # Media configs
 vendor/etc/media_codecs_dolby_audio.xml
 vendor/etc/media_codecs_kalama_vendor_without_dvenc.xml
+vendor/etc/media_codecs_kalama_vendor.xml
