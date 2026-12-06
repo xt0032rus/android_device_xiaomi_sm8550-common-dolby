@@ -26,6 +26,10 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 PRODUCT_PACKAGES += \
     DolbyAtmos
 
+# Keep the Dolby volume in sync with the system music stream
+PRODUCT_PACKAGES += \
+    DSPVolumeSynchronizer
+
 # Shim Library
 PRODUCT_PACKAGES += \
     dolbycodec_shim

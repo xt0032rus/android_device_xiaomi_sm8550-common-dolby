@@ -1,5 +1,7 @@
 # Dolby Audio
 vendor.audio.dolby.control.support=true
+ro.vendor.audio.dolby.spatial.profile=movie
+vendor.audio.useXiaomiSpatializer=true
 
 # Dolby Display / Vision
 ro.vendor.display.dolbyvision.support=true
